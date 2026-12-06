@@ -1,74 +1,55 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        neutralBlue: '#003355',
-        foreground: '#ffffff',
-        deepNavyBlue: '#002144',
-        darkSeaGreen: '#004466',
-        softAqua : '#66aabb',
+        neutralBlue: "#003355",
+        foreground: "#ffffff",
+        deepNavyBlue: "#002144",
+        abyss: "#00172f",
+        darkSeaGreen: "#004466",
+        softAqua: "#66aabb",
+        gold: "#e0b354",
       },
       fontFamily: {
-        pirate: ["Charm"],
+        sans: ["var(--font-geist)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        pirate: ["var(--font-pirata)", "serif"],
       },
       animation: {
-        'slide-right-to-left': 'slideRightToLeft 5s linear infinite',
-        'bounce' : 'bounce 5s ease-in-out infinite',
-        'floating': 'floating 2s ease-in-out infinite',
-        'floatingLeft': 'floatingLeft 2s ease-in-out infinite',
-        'floatingRight': 'floatingRight 2s ease-in-out infinite',
-        'swing': 'swing 5s ease-in-out infinite',
-        'float-up': "float-up 6s ease-in infinite",
-        'moveForever1': "moveForever1 10s linear infinite",
-        'moveForever2': "moveForever2 8s linear infinite",
-        'moveForever3': "moveForever3 6s linear infinite",
-        'moveForever4': "moveForever4 4s linear infinite",
+        sail: "sail 6s ease-in-out infinite",
+        drift: "drift 14s ease-in-out infinite",
+        twinkle: "twinkle 4s ease-in-out infinite",
+        sway: "sway 5s ease-in-out infinite",
+        lightning: "lightning 11s linear infinite",
+        moveForever1: "moveForever1 10s linear infinite",
+        moveForever2: "moveForever2 8s linear infinite",
+        moveForever3: "moveForever3 6s linear infinite",
+        moveForever4: "moveForever4 4s linear infinite",
       },
       keyframes: {
-        slideRightToLeft: {
-          '0%': { transform: 'translateX(100%)' },
-          '100%': { transform: 'translateX(-100%)' },
+        sail: {
+          "0%, 100%": { transform: "translateY(0) rotate(-2.5deg)" },
+          "50%": { transform: "translateY(-7px) rotate(2.5deg)" },
         },
-        bounce: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '17%': { transform: 'translateY(-8px)' },
-          '34%': { transform: 'translateY(-4px))' },
-          '50%': { transform: 'translateY(0)' },
-          '67%': { transform: 'translateY(-8px)' },
-          '84%': { transform: 'translateY(-4px)' },
+        drift: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "50%": { transform: "translateX(-14px)" },
         },
-        floating: {
-          '0%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-5px)' },
-          '100%': { transform: 'translateY(0)' },
+        sway: {
+          "0%, 100%": { transform: "rotate(-5deg)" },
+          "50%": { transform: "rotate(5deg)" },
         },
-        floatingLeft: {
-          '0%': { transform: 'translateX(0)' },
-          '50%': { transform: 'translateX(-5px)' },
-          '100%': { transform: 'translateX(0)' },
+        twinkle: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.3" },
         },
-        floatingRight: {
-          '0%': { transform: 'translateX(0)' },
-          '50%': { transform: 'translateX(5px)' },
-          '100%': { transform: 'translateX(0)' },
-        },
-        swing: {
-          '0%': { transform: 'rotate(0deg)' },
-          '25%': { transform: 'rotate(10deg)' },
-          '50%': { transform: 'rotate(-10deg)' },
-          '75%': { transform: 'rotate(5deg)' },
-          '100%': { transform: 'rotate(0deg)' }
-        },
-        "float-up": {
-          from: { transform: "translateX(100%)" },
-          to: { transform: "translateY(-350vh) translateX(-100%)" },
+        lightning: {
+          "0%, 90%, 92%, 94%, 100%": { opacity: "0" },
+          "91%": { opacity: "0.12" },
+          "93%": { opacity: "0.2" },
         },
         moveForever1: {
           "0%": { transform: "translate(85px, 0%)" },
@@ -89,7 +70,5 @@ export default {
       },
     },
   },
-  plugins: [
-    require("tailwindcss-animate"),
-  ],
+  plugins: [],
 } satisfies Config;

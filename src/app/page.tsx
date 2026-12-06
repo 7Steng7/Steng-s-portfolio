@@ -1,12 +1,21 @@
-'use client';
-import React from 'react';
-import HomePage from './home/page';
-
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import Experience from "@/components/Experience";
+import Projects from "@/components/Projects";
+import Stack from "@/components/Stack";
+import Contact from "@/components/Contact";
+import Seabed from "@/components/Seabed";
 
 export default function Home() {
   return (
     <>
-        <HomePage />
+      <Hero />
+      <About />
+      <Experience />
+      <Projects />
+      <Stack />
+      <Seabed />
+      <Contact />
     </>
   );
 }

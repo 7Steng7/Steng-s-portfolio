@@ -45,9 +45,12 @@ export default function HeroScene({ cannon }: { cannon: Content["ui"]["cannon"] 
           </svg>
         </div>
 
-        {/* Luna */}
-        <div className="parallax-moon absolute right-[12%] top-[14%] md:right-[30%]">
-          <div className="h-16 w-16 rounded-full bg-slate-100 shadow-[0_0_60px_20px_rgba(203,213,225,0.25)] md:h-24 md:w-24" />
+        {/* Luna. En móvil va a una distancia fija (en rem, crece con el texto),
+            justo debajo del header y por encima del nombre: con un porcentaje
+            del alto del hero quedaba en la línea del nombre, y con texto grande
+            el nombre la tapaba. */}
+        <div className="parallax-moon absolute right-6 top-[4.75rem] md:right-[30%] md:top-[14%]">
+          <div className="h-12 w-12 rounded-full bg-slate-100 shadow-[0_0_50px_16px_rgba(203,213,225,0.25)] md:h-24 md:w-24 md:shadow-[0_0_60px_20px_rgba(203,213,225,0.25)]" />
         </div>
       </div>
 

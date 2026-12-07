@@ -10,7 +10,7 @@ export default function Hero({ lang }: { lang: Locale }) {
       <HeroScene cannon={c.ui.cannon} />
 
       {/* pb deja libre la franja del mar para que el barco no tape el texto */}
-      <div className="relative mx-auto my-auto w-full max-w-6xl px-5 pb-[190px] pt-28 sm:px-6 md:px-10 md:pb-[270px] md:pt-32">
+      <div className="relative mx-auto my-auto w-full max-w-6xl px-5 pb-[190px] pt-32 sm:px-6 md:px-10 md:pb-[270px] md:pt-32">
         <p className="t-eyebrow">
           {c.ui.hero.greeting} {profile.alias}
         </p>

@@ -1,3 +1,4 @@
+import type { Content } from "@/data/profile";
 import ShipCannon from "./ShipCannon";
 import Waves from "./Waves";
 
@@ -15,7 +16,7 @@ const stars = [
  * AnchorDescent.tsx) y el barco navega de derecha a izquierda. Al hacer clic en
  * el barco se dispara el cañón (ShipCannon.tsx).
  */
-export default function HeroScene() {
+export default function HeroScene({ cannon }: { cannon: Content["ui"]["cannon"] }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       <div aria-hidden>
@@ -59,7 +60,7 @@ export default function HeroScene() {
         <div data-ship-travel className="ship-travel absolute bottom-[16px] right-2 w-[170px] sm:w-[220px] md:bottom-[20px] md:right-[6%] md:w-[380px]">
           <div className="animate-drift">
             <div className="origin-bottom animate-sail">
-              <ShipCannon />
+              <ShipCannon text={cannon} />
             </div>
           </div>
         </div>

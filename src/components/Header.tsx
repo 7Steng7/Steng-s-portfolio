@@ -3,17 +3,31 @@
 import { useEffect, useState } from "react";
 import { GiShipWheel, GiTreasureMap } from "react-icons/gi";
 import { FiX } from "react-icons/fi";
-import { profile } from "@/data/profile";
+import { type Content, type Locale, profile } from "@/data/profile";
 
-const links = [
-  { href: "#sobre-mi", label: "Sobre mí" },
-  { href: "#experiencia", label: "Experiencia" },
-  { href: "#proyectos", label: "Proyectos" },
-  { href: "#stack", label: "Stack" },
-  { href: "#contacto", label: "Contacto" },
-];
+type Props = {
+  ui: Pick<Content["ui"], "nav" | "navLabel" | "openMenu" | "closeMenu" | "downloadCv" | "switchLang">;
+  cv: string;
+  /** Idioma y ruta de la otra versión del sitio. */
+  other: { lang: Locale; href: string };
+};
 
-export default function Header() {
+export default function Header({ ui, cv, other }: Props) {
+  const links = [
+    { href: "#sobre-mi", label: ui.nav.about },
+    { href: "#experiencia", label: ui.nav.experience },
+    { href: "#proyectos", label: ui.nav.projects },
+    { href: "#stack", label: ui.nav.stack },
+    { href: "#contacto", label: ui.nav.contact },
+  ];
+  // <a> normal y no <Link>: cada idioma tiene su propio root layout, así que
+  // el cambio es una carga completa de todas formas.
+  const langLink = (className: string) => (
+    <a href={other.href} hrefLang={other.lang} lang={other.lang} aria-label={ui.switchLang.label} title={ui.switchLang.label} className={className}>
+      {ui.switchLang.short}
+    </a>
+  );
+
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -37,7 +51,7 @@ export default function Header() {
         scrolled || open ? "border-b border-white/10 bg-abyss/80 backdrop-blur-md" : "bg-transparent"
       }`}
     >
-      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 md:px-10">
+      <nav aria-label={ui.navLabel} className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 md:px-10">
         <a href="#inicio" className="group flex items-center gap-2 font-pirate text-2xl text-white">
           <GiShipWheel aria-hidden className="i-lg text-gold transition-transform duration-500 group-hover:rotate-90" />
           {profile.alias}
@@ -52,22 +66,26 @@ export default function Header() {
             </li>
           ))}
           <li>
-            <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="btn-ghost !py-1.5 !text-sm">
+            <a href={cv} target="_blank" rel="noopener noreferrer" className="btn-ghost !py-1.5 !text-sm">
               CV
             </a>
           </li>
+          <li>{langLink("font-mono text-xs tracking-wider text-slate-300 transition-colors hover:text-gold")}</li>
         </ul>
 
-        <button
-          type="button"
-          className="-mr-1 p-1 text-gold md:hidden"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={open}
-          aria-controls="menu-movil"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <FiX className="i-lg" /> : <GiTreasureMap className="h-7 w-7" />}
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          {langLink("font-mono text-xs tracking-wider text-slate-300 hover:text-gold")}
+          <button
+            type="button"
+            className="-mr-1 p-1 text-gold"
+            aria-label={open ? ui.closeMenu : ui.openMenu}
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <FiX className="i-lg" /> : <GiTreasureMap className="h-7 w-7" />}
+          </button>
+        </div>
       </nav>
 
       {open && (
@@ -84,8 +102,8 @@ export default function Header() {
             </li>
           ))}
           <li className="mt-2">
-            <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="btn-primary w-full justify-center">
-              Descargar CV
+            <a href={cv} target="_blank" rel="noopener noreferrer" className="btn-primary w-full justify-center">
+              {ui.downloadCv}
             </a>
           </li>
         </ul>

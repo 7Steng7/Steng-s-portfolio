@@ -1,22 +1,18 @@
 import { GiScrollUnfurled } from "react-icons/gi";
-import { experience } from "@/data/profile";
+import { type Locale, getContent } from "@/data/profile";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 
-export default function Experience() {
+export default function Experience({ lang }: { lang: Locale }) {
+  const c = getContent(lang);
   return (
     <section id="experiencia" className="section">
       <Reveal>
-        <SectionHeading
-          icon={GiScrollUnfurled}
-          eyebrow="Bitácora del capitán"
-          title="Experiencia"
-          description="Dónde he trabajado y qué resultados he conseguido."
-        />
+        <SectionHeading icon={GiScrollUnfurled} {...c.ui.experience} />
       </Reveal>
 
       <ol className="relative space-y-6 border-l border-gold/30 pl-6 md:space-y-8 md:pl-10">
-        {experience.map((job, i) => (
+        {c.experience.map((job, i) => (
           <li key={`${job.company}-${job.period}`} className="relative">
             <span
               aria-hidden
@@ -41,7 +37,7 @@ export default function Experience() {
                   </li>
                 ))}
               </ul>
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tecnologías">
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label={c.ui.technologies}>
                 {job.stack.map((t) => (
                   <li key={t} className="chip">
                     {t}

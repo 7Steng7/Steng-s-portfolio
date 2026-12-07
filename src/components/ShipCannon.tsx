@@ -3,12 +3,13 @@
 import { useRef, useState } from "react";
 import Ship from "./Ship";
 import { getAudio, playCannon } from "@/lib/sound";
+import type { Content } from "@/data/profile";
 
 /**
  * Easter egg: al hacer clic en el barco dispara el cañón de proa
  * (fogonazo, humo, bala, salpicadura, retroceso y sonido).
  */
-export default function ShipCannon() {
+export default function ShipCannon({ text }: { text: Content["ui"]["cannon"] }) {
   const [shot, setShot] = useState(0);
   const [found, setFound] = useState(false);
   const reloading = useRef(false);
@@ -41,8 +42,8 @@ export default function ShipCannon() {
     <button
       type="button"
       onClick={fire}
-      aria-label="Disparar el cañón del barco"
-      title="¿Qué pasará si haces clic?"
+      aria-label={text.label}
+      title={text.hint}
       className="pointer-events-auto relative block w-full cursor-pointer rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
     >
       <span key={`hull-${shot}`} className={`block ${shot ? "cannon-recoil" : ""}`}>
@@ -71,7 +72,7 @@ export default function ShipCannon() {
           role="status"
           className="absolute -top-8 right-0 whitespace-nowrap rounded-full bg-gold px-3 py-1 font-pirate text-sm text-abyss shadow-lg md:-top-6 md:text-base"
         >
-          ¡No es un bug, es un easter egg! ☠️
+          {text.found}
         </span>
       )}
     </button>

@@ -1,6 +1,6 @@
 # **Página Web Personal**  
 
-Portafolio profesional de **Sebastián Moreno (Steng)**, desarrollador fullstack, con temática pirata. Muestra mi experiencia, casos de estudio, proyectos y stack técnico, y suma una escena interactiva: un galeón que navega con el scroll, suelta el ancla y la lleva hasta un fondo marino con tesoro.  
+Portafolio profesional de **Sebastian Moreno (Steng)**, desarrollador fullstack, con temática pirata. Muestra mi experiencia, casos de estudio, proyectos y stack técnico, y suma una escena interactiva: un galeón que navega con el scroll, suelta el ancla y la lleva hasta un fondo marino con tesoro.  
 
 🌐 **[www.stengdeveloper.online](https://www.stengdeveloper.online)**  
 
@@ -44,24 +44,3 @@ Portafolio profesional de **Sebastián Moreno (Steng)**, desarrollador fullstack
 - `src/app/globals.css`: sistema de diseño (escala tipográfica, espaciados, iconos) y animaciones.  
 - `src/app/`: layout, metadatos SEO, imagen Open Graph, `robots.txt` y `sitemap.xml`.  
 - `next.config.ts`: cabeceras de seguridad.  
-
-## **Desarrollo**  
-
-Requiere Node.js 20.9 o superior.  
-
-```bash
-npm install
-npm run dev     # http://localhost:3000
-npm run lint
-npm run build
-```
-
----
-
-## **Contacto**  
-
-Si tienes alguna pregunta o quieres ponerte en contacto conmigo, no dudes en escribirme a **[stengdeveloper@gmail.com](mailto:stengdeveloper@gmail.com)** o visitar mi perfil de **[LinkedIn](https://www.linkedin.com/in/7steng7/)**.  
-
----
-
-¡Gracias por visitar mi página web! Espero que encuentres útil la información y el código proporcionado. 😊  

@@ -137,9 +137,11 @@ export default function AnchorDescent() {
       // Las puntas del ancla quedan un poco enterradas en la arena.
       g.endY = seabedRect.top + window.scrollY + seabedRect.height * SAND_TOP - 28;
 
-      // Garantiza que el ancla llegue al fondo aunque la pantalla sea muy alta.
+      // Ajusta dónde va el ancla en pantalla para que toque fondo justo antes del
+      // final del scroll. Sin tope en FOLLOW: en pantallas muy altas (o con el
+      // navegador alejado) hace falta bajarla más, o se queda en 97–98 m.
       const maxScroll = document.documentElement.scrollHeight - g.vh;
-      g.follow = Math.min(FOLLOW, Math.max(0.1, (g.endY - maxScroll) / g.vh + 0.02));
+      g.follow = Math.min(1, Math.max(0.1, (g.endY - maxScroll) / g.vh + 0.02));
 
       layer.style.display = g.wide ? "" : "none";
       rays.style.top = `${g.heroH}px`;
@@ -191,7 +193,9 @@ export default function AnchorDescent() {
               <path d="M22.8 18.6 L21 15.6 L18.8 18" />
             </svg>
             <span className="anchor-sand" />
-            <span ref={depthRef} className="anchor-depth">0 m</span>
+            {/* Vacío en el HTML del servidor: renderAnchor lo llena. Si no, "0 m"
+                aparece junto al encabezado en el texto que leen buscadores y lectores. */}
+            <span ref={depthRef} className="anchor-depth" />
           </div>
         </div>
       </div>

@@ -102,6 +102,68 @@ html {
   transform: none;
 }
 
+/* Carrusel en arco de casos de estudio (components/CaseCarousel.tsx).
+   Todas las tarjetas ocupan la misma celda y se colocan sobre un círculo de
+   radio --arc-r cuyo centro está debajo: la tarjeta a un ángulo a se mueve
+   (sin a · r, (1 − cos a) · r) y se inclina a. Giro y escala van alrededor del
+   centro de la tarjeta; si fueran alrededor del centro del círculo, encoger la
+   tarjeta la arrastraría cientos de píxeles hacia abajo.
+   --off es la distancia a la tarjeta activa (…, -1, 0, 1, …). */
+.arc-stage {
+  --arc-r: 1200px;
+  --arc-step: 16deg;
+  display: grid;
+  justify-items: center;
+  /* Sin align-items: todas se estiran a la altura de la más larga, así todas
+     miden lo mismo y los controles no saltan al cambiar de caso. */
+  /* Las laterales bajan al girar, pero por el lado de afuera: los controles,
+     centrados, solo necesitan un poco de aire. */
+  padding-bottom: 1rem;
+  touch-action: pan-y;
+  user-select: none;
+}
+.arc-card {
+  --abs: max(var(--off), -1 * var(--off));
+  --a: calc(var(--off) * var(--arc-step));
+  grid-area: 1 / 1;
+  width: min(86vw, 26rem);
+  /* Opaco: las tarjetas se superponen y no deben transparentarse */
+  background-color: #002f52;
+  backdrop-filter: none;
+  transform: translate(calc(sin(var(--a)) * var(--arc-r)), calc((1 - cos(var(--a))) * var(--arc-r)))
+    rotate(var(--a)) scale(calc(1 - var(--abs) * 0.1));
+  opacity: calc(1 - var(--abs) * 0.6);
+  z-index: calc(10 - var(--abs));
+  cursor: pointer;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 0.8, 0.3, 1),
+    opacity 0.45s ease,
+    border-color 0.3s;
+}
+.arc-card.is-active {
+  cursor: default;
+  border-color: rgba(224, 179, 84, 0.45);
+}
+/* Solo se asoman las vecinas inmediatas; las demás esperan ocultas detrás */
+.arc-card[data-off="2"] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .arc-stage {
+    /* El ángulo define cuánto se inclinan; el radio, qué tan lejos quedan del centro */
+    --arc-r: 2200px;
+    --arc-step: 15deg;
+  }
+  /* Más ancha: el texto largo ocupa menos líneas y las alturas se igualan */
+  .arc-card {
+    width: min(80vw, 36rem);
+  }
+}
+.arc-btn {
+  @apply grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-gold hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+}
+
 /* Parallax del hero: --hero-p va de 0 a 1 al salir del hero (AnchorDescent.tsx).
    Las capas lejanas bajan más, así parecen moverse más lento que el contenido. */
 .parallax-stars {

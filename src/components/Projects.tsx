@@ -1,85 +1,84 @@
 import { GiOpenTreasureChest } from "react-icons/gi";
 import { FaGithub } from "react-icons/fa";
-import { FiExternalLink } from "react-icons/fi";
-import { caseStudies, sideProjects } from "@/data/profile";
+import { FiArrowUpRight } from "react-icons/fi";
+import { type Locale, getContent } from "@/data/profile";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
+import CaseCarousel from "./CaseCarousel";
 
-export default function Projects() {
+export default function Projects({ lang }: { lang: Locale }) {
+  const { caseStudies, sideProjects, ui } = getContent(lang);
+  const t = ui.projects;
   return (
     <section id="proyectos" className="section">
       <Reveal>
         <SectionHeading
           icon={GiOpenTreasureChest}
-          eyebrow="Tesoros encontrados"
-          title="Proyectos destacados"
-          description="Casos reales de mi trabajo profesional. El código es privado, pero el problema, la solución y el resultado sí se pueden contar."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
         />
       </Reveal>
 
-      <div className="grid-gap grid md:grid-cols-2">
-        {caseStudies.map((c, i) => (
-          <Reveal key={c.title} delay={(i % 2) * 100} className="h-full">
-            <article className="card flex h-full flex-col">
-              <p className="t-meta">{c.context}</p>
-              <h3 className="t-h4 mt-2">{c.title}</h3>
-              <dl className="t-body mt-4 space-y-3">
-                <div>
-                  <dt className="font-semibold text-slate-400">Reto</dt>
-                  <dd>{c.problem}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-slate-400">Solución</dt>
-                  <dd>{c.solution}</dd>
-                </div>
-              </dl>
-              <p className="t-body mt-4 rounded-lg border border-gold/30 bg-gold/10 px-4 py-2.5 font-semibold !text-gold">
-                {c.result}
-              </p>
-              <ul className="mt-auto flex flex-wrap gap-2 pt-5" aria-label="Tecnologías">
-                {c.stack.map((t) => (
-                  <li key={t} className="chip">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </Reveal>
-        ))}
-      </div>
-
+      {/* Casos de estudio: tarjetas grandes en un carrusel en arco */}
       <Reveal>
-        <h3 className="t-h3 mb-6 mt-16 md:mb-8 md:mt-20">Proyectos personales</h3>
+        <CaseCarousel
+          items={caseStudies}
+          t={{
+            challenge: t.challenge,
+            solution: t.solution,
+            carousel: t.carousel,
+            technologies: ui.technologies,
+          }}
+        />
       </Reveal>
-      <div className="grid-gap grid sm:grid-cols-2">
-        {sideProjects.map((p, i) => (
-          <Reveal key={p.title} delay={(i % 2) * 100} className="h-full">
-            <article className="card flex h-full flex-col">
-              <div className="flex items-start justify-between gap-4">
-                <h4 className="t-h4">{p.title}</h4>
-                <div className="flex shrink-0 gap-3 pt-0.5 text-slate-400">
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label={`Código de ${p.title} en GitHub`} className="hover:text-gold">
-                    <FaGithub className="i-md" />
+
+      {/* Proyectos personales: lista compacta tipo repositorio, para que se
+          distinga a simple vista de los casos de estudio */}
+      <Reveal className="mt-12 md:mt-14">
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 md:mb-8">
+          <h3 className="t-h3">{t.personal}</h3>
+          <p className="t-meta flex items-center gap-2 normal-case">
+            <FaGithub aria-hidden className="i-sm" />
+            {t.personalDescription}
+          </p>
+        </div>
+        <ul className="grid gap-x-10 border-t border-white/10 md:grid-cols-2">
+          {sideProjects.map((p) => (
+            <li key={p.title} className="flex flex-col gap-2 border-b border-white/10 py-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <h4 className="font-mono text-base font-semibold text-white">{p.title}</h4>
+                <div className="flex shrink-0 gap-4 text-sm">
+                  <a
+                    href={p.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.code} ${p.title}`}
+                    className="inline-flex items-center gap-1 text-softAqua hover:text-gold"
+                  >
+                    {t.codeLink} <FiArrowUpRight aria-hidden className="i-sm" />
                   </a>
                   {p.demo && (
-                    <a href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`Demo de ${p.title}`} className="hover:text-gold">
-                      <FiExternalLink className="i-md" />
+                    <a
+                      href={p.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${t.demo} ${p.title}`}
+                      className="inline-flex items-center gap-1 text-softAqua hover:text-gold"
+                    >
+                      {t.demoLink} <FiArrowUpRight aria-hidden className="i-sm" />
                     </a>
                   )}
                 </div>
               </div>
-              <p className="t-body mt-3">{p.description}</p>
-              <ul className="mt-auto flex flex-wrap gap-2 pt-5" aria-label="Tecnologías">
-                {p.stack.map((t) => (
-                  <li key={t} className="chip">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </Reveal>
-        ))}
-      </div>
+              <p className="t-body">{p.description}</p>
+              <p className="font-mono text-xs text-slate-500">
+                {p.stack.join(" · ")}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

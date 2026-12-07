@@ -1,7 +1,7 @@
 import { GiAnchor } from "react-icons/gi";
-import { profile } from "@/data/profile";
+import { type Locale, getContent, profile } from "@/data/profile";
 
-export default function Footer() {
+export default function Footer({ lang }: { lang: Locale }) {
   return (
     <footer className="border-t border-white/10 bg-abyss">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-6 text-center text-xs text-slate-500 sm:px-6 md:flex-row md:px-10 md:text-sm">
@@ -9,7 +9,7 @@ export default function Footer() {
           <GiAnchor aria-hidden className="i-sm text-gold" />
           {profile.name} · {new Date().getFullYear()}
         </p>
-        <p>Hecho con Next.js y Tailwind CSS, y algo de ron ☠️</p>
+        <p>{getContent(lang).ui.footer}</p>
       </div>
     </footer>
   );

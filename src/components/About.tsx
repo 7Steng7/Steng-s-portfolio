@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { GiPirateHat } from "react-icons/gi";
-import portrait from "../../public/assets/steng-pirata.webp";
+import portrait from "../../public/assets/steng-avatar.webp";
 import { type Locale, getContent } from "@/data/profile";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
@@ -32,13 +32,12 @@ export default function About({ lang }: { lang: Locale }) {
         </div>
 
         <figure className="relative order-first mx-auto w-44 sm:w-52 md:order-none md:w-full">
-          <div aria-hidden className="absolute -inset-2 rounded-3xl border border-gold/30 md:-inset-3" />
+          <div aria-hidden className="absolute -inset-2 rounded-full border border-gold/30 md:-inset-3" />
           <Image
             src={portrait}
             alt={c.ui.about.portraitAlt}
-            placeholder="blur"
             sizes="(min-width: 768px) 260px, 208px"
-            className="relative aspect-[3/4] w-full rounded-2xl object-cover object-top"
+            className="relative aspect-square w-full drop-shadow-[0_10px_25px_rgba(0,0,0,0.45)]"
           />
         </figure>
       </Reveal>
